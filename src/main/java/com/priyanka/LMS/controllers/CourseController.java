@@ -1,5 +1,6 @@
 package com.priyanka.LMS.controllers;
 
+import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,11 +17,14 @@ import com.priyanka.LMS.dto.CourseRequest;
 import com.priyanka.LMS.dto.CourseResponse;
 import com.priyanka.LMS.models.Course;
 import com.priyanka.LMS.services.CourseService;
+import com.priyanka.LMS.services.CourseServicewithBulkupload;
 
 @RestController
 public class CourseController {
 	@Autowired
 	private CourseService courseService;
+	@Autowired
+	private CourseServicewithBulkupload courseServiceupload;
 	@GetMapping("/courses")
 	public List<CourseResponse> getCourses(){
 		return courseService.getCourses();
@@ -35,10 +39,16 @@ public class CourseController {
 	public List<CourseResponse> createCourse(@RequestBody List<CourseRequest> course) {
 		return courseService.createCourses(course);
 	}
-	@PostMapping("/bulkUpload")
-	public ResponseEntity<String>bulkUploadFile(@RequestParam MultipartFile file) {
+	@PostMapping("/upload")
+	public ResponseEntity<String>uploadFile(@RequestParam MultipartFile file) {
 		courseService.bulkUpload(file);
 		return ResponseEntity.ok("file uploaded successfully");
+	}
+	@PostMapping("/bulkUpload")
+	public ResponseEntity<String>bulkUpload(@RequestParam MultipartFile file) throws IOException {
+		courseServiceupload.bulkUpload(file);
+		return ResponseEntity.accepted().body("10 million record upload started. check for console for logs");
+		
 	}
 
 }
