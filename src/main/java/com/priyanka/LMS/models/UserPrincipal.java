@@ -3,7 +3,7 @@ package com.priyanka.LMS.models;
 import java.util.Collection;
 import java.util.Collections;
 import org.springframework.context.annotation.Bean;
-import org.jspecify.annotations.Nullable;
+
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -22,7 +22,7 @@ public class UserPrincipal implements UserDetails {
 	}
 
 	@Override
-	public @Nullable String getPassword() {
+	public String getPassword() {
 		return user.getPassword();
 		
 	}
